@@ -142,8 +142,7 @@ func load(tb testing.TB) *bpf.Exceed2GoObjects {
 	}
 
 	if err := spec.LoadAndAssign(objs, opts); err != nil {
-		var ve *ebpf.VerifierError
-		if errors.As(err, &ve) {
+		if ve, ok := errors.AsType[*ebpf.VerifierError](err); ok {
 			tb.Logf("verifier log:\n %s", strings.Join(ve.Log, "\n"))
 		}
 

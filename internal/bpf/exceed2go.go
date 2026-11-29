@@ -25,7 +25,7 @@ func SetAddrs(spec *ebpf.CollectionSpec, addrs []netip.Addr) error {
 	for k, v := range addrs {
 		contents = append(contents, ebpf.MapKV{
 			// 0 is an invalid hop number, so it is left out.
-			Key:   uint32(k) + 1, //nolint:gosec
+			Key:   uint32(k) + 1,
 			Value: v.As16(),
 		})
 	}
